@@ -10,7 +10,7 @@ The design is intentionally conservative for limited compute. The default config
 
 ## Environment
 
-You asked to use conda inside WSL. The implementation assumes the WSL `work` environment:
+This experiment is implemented in Windows WSL.
 
 ```bash
 conda create -n mini_proj python=3.10
