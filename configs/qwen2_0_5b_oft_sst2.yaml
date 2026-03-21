@@ -1,0 +1,47 @@
+﻿experiment_name: qwen2_0_5b_oft_sst2
+
+model:
+  name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  trust_remote_code: false
+  use_chat_template: true
+  max_seq_length: 320
+  target_modules:
+    - q_proj
+    - v_proj
+
+data:
+  dataset_name: glue
+  dataset_config_name: sst2
+  text_column: sentence
+  label_column: label
+  max_train_samples: 1200
+  max_eval_samples: 200
+  max_test_samples: 400
+  seed: 42
+
+training:
+  output_dir: outputs/qwen2_0_5b_oft_sst2
+  num_train_epochs: 1
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 8
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  max_grad_norm: 1.0
+  logging_steps: 10
+  save_best_only: true
+
+peft:
+  r: 0
+  oft_block_size: 16
+  module_dropout: 0.0
+  bias: none
+  coft: false
+  eps: 0.00006
+  block_share: false
+  use_cayley_neumann: true
+  num_cayley_neumann_terms: 5
+
+generation:
+  max_new_tokens: 3
